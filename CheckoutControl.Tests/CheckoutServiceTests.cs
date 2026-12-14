@@ -35,7 +35,17 @@ public class CheckoutServiceTests
         Assert.That(result, Is.EqualTo(expectedResult));
     }
 
-   
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ShouldThrowArgumentOutOfRangeException()
+    {
+        // Arrange
+        var service = new CheckoutService(null!);
+
+        // Act & Assert
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => service.IsFreeDelivery(-1m));
+    }
+
     // 2) Assert.Throws при отрицателна сума
     // 3) Setup / Returns + Assert.That за промокод SAVE10
     // 4) Verify / Times.Once за SAVE10
