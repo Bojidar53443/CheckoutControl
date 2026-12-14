@@ -35,6 +35,10 @@ public class CheckoutServiceTests
         Assert.That(result, Is.EqualTo(expectedResult));
     }
 
+   
+
+
+    // 2) Assert.Throws при отрицателна сума
     [Test]
     public void IsFreeDelivery_NegativeAmount_ShouldThrowArgumentOutOfRangeException()
     {
@@ -43,7 +47,8 @@ public class CheckoutServiceTests
         Assert.Throws<ArgumentOutOfRangeException>(
             () => service.IsFreeDelivery(-1m));
     }
-
+    // 3) Setup / Returns + Assert.That за промокод SAVE10
+    
     [Test]
     public void CalculateFinalPrice_Returns70()
     {
@@ -57,10 +62,8 @@ public class CheckoutServiceTests
         decimal result = service.CalculateFinalPrice(80m, "SAVE10");
 
         Assert.That(result, Is.EqualTo(70m));
+        mock.Verify(x => x.GetDiscount("SAVE10"), Times.Once());
     }
-    
-    // 2) Assert.Throws при отрицателна сума
-    // 3) Setup / Returns + Assert.That за промокод SAVE10
     // 4) Verify / Times.Once за SAVE10
     // 5) Verify / Times.Never за празен промокод
 }
