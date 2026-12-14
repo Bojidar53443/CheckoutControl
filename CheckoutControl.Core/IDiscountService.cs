@@ -4,4 +4,5 @@ namespace CheckoutControl.Core;
 public interface IDiscountService
 {
     decimal GetDiscount(string promoCode);
+    //
 }
