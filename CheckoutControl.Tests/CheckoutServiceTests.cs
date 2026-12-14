@@ -24,6 +24,18 @@ public class CheckoutServiceTests
 
     // ТУК ДОБАВЕТЕ СВОИТЕ ТЕСТОВЕ.
     // 1) [TestCase] за 99, 100 и 101
+    [TestCase(99, false)]
+    [TestCase(100, true)]
+    [TestCase(101, true)]
+    public void IsFreeDelivery_ShouldReturnExpectedResult(
+    decimal amount, bool expectedResult)
+    {
+        var service = new CheckoutService(null!);
+        bool result = service.IsFreeDelivery(amount);
+        Assert.That(result, Is.EqualTo(expectedResult));
+    }
+
+   
     // 2) Assert.Throws при отрицателна сума
     // 3) Setup / Returns + Assert.That за промокод SAVE10
     // 4) Verify / Times.Once за SAVE10
